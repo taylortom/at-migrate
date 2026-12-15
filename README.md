@@ -38,6 +38,7 @@ npx taylortom/at-migrate <action> [flags]
 | `--debug`       | `export`,`import` | Verbose logging and full stack traces on error.                   |
 | `--limit=<n>`   | `export`,`import` | Process at most `n` courses (handy for a trial run).              |
 | `--verify=<n>`  | `import`          | After importing, test-build `n` imported courses at random (default 5), `all` of them, or none with `0`. |
+| `--invite-users` | `import`        | Email each user the import creates an invite to set their password. Without it no email is sent, and users get in by resetting their password. |
 | `--no-courses`  | `export`          | Export metadata only; skip building the course `.zip` files.      |
 | `--url=<url>`   | `export-remote`   | The legacy site's URL.                                            |
 | `--credentials=<file>` | `export-remote` | A JSON file holding `email` and `password` (or set `AT_MIGRATE_EMAIL`/`AT_MIGRATE_PASSWORD`). |

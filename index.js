@@ -17,6 +17,7 @@ async function run() {
   const IS_DEBUG = flags.includes('--debug');
   const LIMIT = flags.find(f => f.startsWith('--limit='))?.replace('--limit=', '');
   // how many imported courses to test-build once an import finishes: a number, or 'all'
+  const INVITE_USERS = flags.includes('--invite-users');
   const VERIFY = flags.find(f => f.startsWith('--verify='))?.replace('--verify=', '') ?? '5';
   
   console.log(`##`);
@@ -52,7 +53,7 @@ async function run() {
         await runExport({ sourcePath, IS_DEBUG, LIMIT, exportCourses: !flags.includes('--no-courses') });
         break;
       case 'import':
-        await runImport({ sourcePath, IS_DEBUG, LIMIT, VERIFY });
+        await runImport({ sourcePath, IS_DEBUG, LIMIT, VERIFY, INVITE_USERS });
         break;
       default:
         throw new Error('Invalid action');
