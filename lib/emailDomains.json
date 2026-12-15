@@ -1,0 +1,4 @@
+{
+  "_comment": "Email domains whose users have moved to a new one: a legacy user at a domain on the left is imported at the same address on the domain on the right. Only an exact domain matches, not its subdomains. A user already on the target at their old address is matched to it rather than created again.",
+  "kineo.com": "mindtools-kineo.com"
+}
