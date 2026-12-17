@@ -15,7 +15,13 @@ async function run() {
   const [action, ...flags] = process.argv.slice(2);
   
   const IS_DEBUG = flags.includes('--debug');
-  const LIMIT = flags.find(f => f.startsWith('--limit='))?.replace('--limit=', '');
+  const limitFlag = flags.find(f => f.startsWith('--limit='))?.replace('--limit=', '');
+  // a number, so the exporters' and importer's done === LIMIT checks can match
+  const LIMIT = limitFlag !== undefined ? Number(limitFlag) : undefined;
+  if(limitFlag !== undefined && !/^[1-9]\d*$/.test(limitFlag)) {
+    console.error(`--limit must be a positive whole number, got '${limitFlag}'`);
+    process.exit(1);
+  }
   // how many imported courses to test-build once an import finishes: a number, or 'all'
   const VERIFY = flags.find(f => f.startsWith('--verify='))?.replace('--verify=', '') ?? '5';
   
